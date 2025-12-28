@@ -198,12 +198,6 @@ const Contact = () => {
                 </div>
               </div>
 
-              <div className="mt-8 p-6 rounded-lg bg-sky-light">
-                <h3 className="font-semibold mb-2">Response Time</h3>
-                <p className="text-muted-foreground text-sm">
-                  We aim to respond to all enquiries within 1-2 business days. For urgent matters, please call us directly.
-                </p>
-              </div>
             </div>
           </div>
         </div>
