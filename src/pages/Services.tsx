@@ -1,80 +1,75 @@
 import { Layout } from '@/components/Layout';
 import { HeroSection } from '@/components/HeroSection';
-import { useEffect } from 'react';
-import { useLocation, Link } from 'react-router-dom';
-import { FileText, RefreshCw, GraduationCap, Users, ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import servicesHero from '@/assets/services-hero.jpg';
 
 const services = [
   {
     id: 'specifications',
-    icon: FileText,
-    title: 'ATM System Specifications and CONOPS',
-    description: `We develop comprehensive Concept of Operations (CONOPS) documentation and detailed system specifications that bridge the gap between operational requirements and technical implementation. Our approach ensures that all stakeholder perspectives are captured and that specifications are both operationally valid and technically achievable.`,
-    points: [
-      'Operational requirements capture and analysis',
-      'CONOPS development aligned with ICAO and EUROCONTROL guidelines',
-      'Functional and performance specification development',
-      'Gap analysis and feasibility assessments',
-      'Stakeholder workshops and validation exercises',
-    ],
+    title: 'CONOPS & Requirements for ATM Systems',
+    ansp: {
+      heading: 'Value for ANSPs',
+      content: 'We help Air Navigation Service Providers translate operational needs into clear, actionable system requirements. Our CONOPS documentation ensures alignment between operational teams and technical suppliers, reducing misunderstandings and project delays. We bring deep domain expertise to capture the nuances of your operational environment.',
+    },
+    suppliers: {
+      heading: 'Value for Suppliers',
+      content: 'Well-defined requirements reduce ambiguity and rework. Our specifications provide suppliers with the clarity needed to deliver solutions that meet operational expectations first time. We bridge the gap between ANSP operations and supplier development teams, ensuring technical solutions address real operational needs.',
+    },
+    airlines: {
+      heading: 'Value for Airlines & Airport Operators',
+      content: 'ATM system changes directly impact flight operations and airport capacity. Our approach ensures airline and airport operator perspectives are captured early in the requirements process, leading to solutions that enhance rather than constrain your operations.',
+    },
   },
   {
     id: 'transition',
-    icon: RefreshCw,
-    title: 'Transition and Change Management',
-    description: `Managing change in safety-critical aviation environments requires specialized expertise. We provide comprehensive transition planning and change management support that ensures operational continuity while achieving transformation objectives. Our methodology addresses technical, operational, and organizational dimensions of change.`,
-    points: [
-      'Transition strategy and roadmap development',
-      'Operational risk assessment and mitigation planning',
-      'Change impact analysis and readiness assessment',
-      'Cutover planning and contingency preparation',
-      'Post-implementation review and optimization',
-    ],
+    title: 'Transition & Change Management',
+    ansp: {
+      heading: 'Value for ANSPs',
+      content: 'Managing the transition from legacy systems to new ATM solutions requires careful planning and execution. We provide comprehensive transition strategies that maintain operational safety while achieving transformation objectives. Our methodology addresses technical, operational, and human factors dimensions of change.',
+    },
+    suppliers: {
+      heading: 'Value for Suppliers',
+      content: 'Successful system deployment depends on effective transition planning. We work with suppliers to develop realistic cutover strategies that account for operational constraints and stakeholder readiness. Our approach reduces deployment risk and accelerates time to operational acceptance.',
+    },
+    airlines: {
+      heading: 'Value for Airlines & Airport Operators',
+      content: 'System transitions can disrupt flight operations if not managed properly. We ensure airline and airport operator concerns are addressed in transition planning, with clear communication of changes and contingency arrangements that protect your operational continuity.',
+    },
   },
   {
     id: 'training',
-    icon: GraduationCap,
-    title: 'Training Design and Competency Support',
-    description: `Effective training is critical to successful system implementation and operational safety. We design competency-based training programmes that prepare personnel for new systems and procedures while maintaining compliance with regulatory requirements. Our approach integrates human factors principles throughout the training lifecycle.`,
-    points: [
-      'Training needs analysis and competency mapping',
-      'Curriculum design and courseware development',
-      'Simulator scenario development',
-      'Assessor and instructor qualification',
-      'Competency assessment framework development',
-    ],
+    title: 'Training Design & Competency Support',
+    ansp: {
+      heading: 'Value for ANSPs',
+      content: 'Effective training is critical to successful system implementation and ongoing operational safety. We design competency-based training programmes that prepare your personnel for new systems and procedures while maintaining regulatory compliance. Our approach integrates human factors principles throughout the training lifecycle.',
+    },
+    suppliers: {
+      heading: 'Value for Suppliers',
+      content: 'Training is often a contractual deliverable that requires specialist expertise. We support suppliers in developing training solutions that meet ANSP expectations and regulatory requirements. Our instructional design expertise ensures training materials are effective and professionally presented.',
+    },
+    airlines: {
+      heading: 'Value for Airlines & Airport Operators',
+      content: 'Changes to ATM systems and procedures require corresponding updates to airline and airport operator training. We help ensure your teams understand new system capabilities and procedures, enabling you to maximise the benefits of ATM modernisation initiatives.',
+    },
   },
   {
     id: 'stakeholder',
-    icon: Users,
     title: 'Project & Stakeholder Management',
-    description: `Aviation projects involve diverse stakeholders with varying interests and requirements. We provide expert project management and stakeholder engagement support that keeps complex initiatives on track while maintaining collaborative relationships. Our experienced team understands the unique dynamics of the aviation industry.`,
-    points: [
-      'Project governance and methodology setup',
-      'Stakeholder identification and engagement planning',
-      'Cross-functional coordination and communication',
-      'Risk and issue management',
-      'Benefits realization tracking and reporting',
-    ],
+    ansp: {
+      heading: 'Value for ANSPs',
+      content: 'Aviation projects involve diverse stakeholders with varying interests and requirements. We provide expert project management and stakeholder engagement support that keeps complex initiatives on track while maintaining collaborative relationships. Our experienced team understands the unique dynamics of the aviation industry.',
+    },
+    suppliers: {
+      heading: 'Value for Suppliers',
+      content: 'Navigating ANSP stakeholder landscapes can be challenging. We help suppliers understand and engage effectively with operational, technical, and regulatory stakeholders. Our facilitation skills help build the relationships needed for successful project delivery.',
+    },
+    airlines: {
+      heading: 'Value for Airlines & Airport Operators',
+      content: 'Your voice matters in ATM modernisation projects. We ensure airline and airport operator perspectives are represented effectively in project governance and decision-making. Our stakeholder management approach builds constructive partnerships between all aviation community members.',
+    },
   },
 ];
 
 const Services = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    if (location.hash) {
-      const element = document.getElementById(location.hash.slice(1));
-      if (element) {
-        setTimeout(() => {
-          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 100);
-      }
-    }
-  }, [location]);
-
   return (
     <Layout>
       {/* Hero */}
@@ -85,73 +80,97 @@ const Services = () => {
         size="small"
       />
 
-      {/* Services Overview */}
-      <section className="section-padding bg-background">
-        <div className="container-max mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="gradient-text mb-4">What We Offer</h2>
-            <p className="text-muted-foreground max-w-3xl mx-auto text-lg">
-              Our services cover the full spectrum of ATM operational change, from initial concept development through to successful operational deployment and beyond.
-            </p>
+      {/* Services Sections */}
+      {services.map((service, index) => (
+        <section key={service.id} id={service.id} className="scroll-mt-20">
+          {/* Service Header Band */}
+          <div className="service-header-band py-16 md:py-20">
+            <div className="container-max mx-auto px-6">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white text-center font-heading">
+                {service.title}
+              </h2>
+            </div>
           </div>
 
-          <div className="space-y-16">
-            {services.map((service, index) => (
-              <div
-                key={service.id}
-                id={service.id}
-                className="scroll-mt-24"
-              >
-                <div className={`grid grid-cols-1 lg:grid-cols-12 gap-8 items-start ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}>
-                  <div className={`lg:col-span-4 ${index % 2 === 1 ? 'lg:col-start-9' : ''}`}>
-                    <div className="card-elevated p-6 text-center lg:text-left">
-                      <div className="w-16 h-16 mx-auto lg:mx-0 mb-4 rounded-full bg-accent flex items-center justify-center">
-                        <service.icon className="w-8 h-8 text-primary" />
+          {/* Value for ANSPs */}
+          <div className="bg-sky-light py-16 md:py-20">
+            <div className="container-max mx-auto px-6">
+              <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${index % 2 === 0 ? '' : 'lg:flex-row-reverse'}`}>
+                <div className={`${index % 2 === 1 ? 'lg:order-2' : ''}`}>
+                  <div className="aspect-[4/3] rounded-lg overflow-hidden shadow-elevated bg-gradient-to-br from-primary/20 to-accent/30 flex items-center justify-center">
+                    <div className="text-center p-8">
+                      <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-primary/20 flex items-center justify-center">
+                        <span className="text-3xl text-primary font-bold">ANSP</span>
                       </div>
-                      <h3 className="text-xl font-semibold">{service.title}</h3>
-                    </div>
-                  </div>
-
-                  <div className={`lg:col-span-8 ${index % 2 === 1 ? 'lg:col-start-1 lg:row-start-1' : ''}`}>
-                    <div className="bg-card rounded-lg p-6 md:p-8 shadow-soft">
-                      <p className="text-foreground/80 leading-relaxed mb-6">
-                        {service.description}
-                      </p>
-                      <div className="border-t border-border pt-6">
-                        <h4 className="font-semibold mb-4 text-primary">Key Deliverables</h4>
-                        <ul className="space-y-2">
-                          {service.points.map((point, idx) => (
-                            <li key={idx} className="flex items-start gap-3 text-foreground/80">
-                              <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
-                              {point}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                      <p className="text-muted-foreground">Air Navigation Service Providers</p>
                     </div>
                   </div>
                 </div>
+                <div className={`${index % 2 === 1 ? 'lg:order-1' : ''}`}>
+                  <h3 className="text-2xl md:text-3xl font-semibold text-primary mb-6 font-heading">
+                    {service.ansp.heading}
+                  </h3>
+                  <p className="text-foreground/80 text-lg leading-relaxed">
+                    {service.ansp.content}
+                  </p>
+                </div>
               </div>
-            ))}
+            </div>
           </div>
-        </div>
-      </section>
 
-      {/* CTA */}
-      <section className="section-padding bg-sky-light">
-        <div className="container-max mx-auto text-center">
-          <h2 className="mb-4">Need Specialist Support?</h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8">
-            Every project is unique. Contact us to discuss how we can tailor our services to meet your specific requirements.
-          </p>
-          <Button asChild size="lg" className="btn-primary-custom">
-            <Link to="/contact">
-              Discuss Your Project
-              <ArrowRight className="ml-2 w-4 h-4" />
-            </Link>
-          </Button>
-        </div>
-      </section>
+          {/* Value for Suppliers */}
+          <div className="bg-background py-16 md:py-20">
+            <div className="container-max mx-auto px-6">
+              <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${index % 2 === 1 ? '' : 'lg:flex-row-reverse'}`}>
+                <div className={`${index % 2 === 0 ? 'lg:order-2' : ''}`}>
+                  <div className="aspect-[4/3] rounded-lg overflow-hidden shadow-elevated bg-gradient-to-br from-secondary/50 to-muted/50 flex items-center justify-center">
+                    <div className="text-center p-8">
+                      <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-primary/20 flex items-center justify-center">
+                        <span className="text-2xl text-primary font-bold">SUP</span>
+                      </div>
+                      <p className="text-muted-foreground">Technology Suppliers</p>
+                    </div>
+                  </div>
+                </div>
+                <div className={`${index % 2 === 0 ? 'lg:order-1' : ''}`}>
+                  <h3 className="text-2xl md:text-3xl font-semibold text-primary mb-6 font-heading">
+                    {service.suppliers.heading}
+                  </h3>
+                  <p className="text-foreground/80 text-lg leading-relaxed">
+                    {service.suppliers.content}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Value for Airlines & Airport Operators */}
+          <div className="bg-sky-light py-16 md:py-20">
+            <div className="container-max mx-auto px-6">
+              <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${index % 2 === 0 ? '' : 'lg:flex-row-reverse'}`}>
+                <div className={`${index % 2 === 1 ? 'lg:order-2' : ''}`}>
+                  <div className="aspect-[4/3] rounded-lg overflow-hidden shadow-elevated bg-gradient-to-br from-accent/40 to-primary/20 flex items-center justify-center">
+                    <div className="text-center p-8">
+                      <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-primary/20 flex items-center justify-center">
+                        <span className="text-2xl text-primary font-bold">AIR</span>
+                      </div>
+                      <p className="text-muted-foreground">Airlines & Airport Operators</p>
+                    </div>
+                  </div>
+                </div>
+                <div className={`${index % 2 === 1 ? 'lg:order-1' : ''}`}>
+                  <h3 className="text-2xl md:text-3xl font-semibold text-primary mb-6 font-heading">
+                    {service.airlines.heading}
+                  </h3>
+                  <p className="text-foreground/80 text-lg leading-relaxed">
+                    {service.airlines.content}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      ))}
     </Layout>
   );
 };
