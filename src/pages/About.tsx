@@ -6,25 +6,26 @@ import heroClouds from '@/assets/hero-clouds.jpg';
 
 const founders = [
   {
-    name: 'John Mitchell',
-    role: 'Managing Partner',
-    bio: `John brings over 25 years of experience in air traffic management, having held senior operational and management positions across Europe. His expertise spans the full lifecycle of ATM system implementation, from initial concept development through to operational deployment. John has led numerous ANSP transformation programmes and has been instrumental in developing industry-leading approaches to managing the human aspects of change in safety-critical environments.`,
-    email: 'john.mitchell@temp4consulting.com',
-    phone: '+44 (0) 123 456 7891',
+    name: 'Vitor Mendes',
+    role: 'Senior Operational ATM Advisor',
+    bio: `Vitor Mendes is the Senior Operational ATM Advisor at temp4, bringing over 25 years of experience in ATC operations, ATM system integration and regulatory compliance. Known for his ability to bridge the gap between controllers, engineers and system suppliers, Vitor plays a key role in helping organisations design, validate and safely implement complex CNS/ATM changes.
+
+Throughout his career, Vitor has led and supported a wide range of multi-million-dollar projects focused on CNS/ATM modernization, ICWP deployments, tower and digital tower solutions, UTM integration and safety/HF studies. His work spans concept development, CONOPS and requirements, human factors assessments, safety support cases and transition planning, always with a clear focus on how changes affect real operations at the working position.
+
+At temp4, Vitor is committed to delivering solutions that are not only technically sound but operationally usable, safe and regulator-ready. He helps clients reduce transition risk, improve controller acceptance and ensure that new systems, procedures and HMIs are introduced in a controlled, well-governed manner. His combination of deep operational experience and structured HF/safety expertise makes him a trusted advisor for ANSPs, regulators and airport operators facing complex ATM change.`,
+    email: 'vitor@temp4consulting.com',
+    phone: '+1 (647) 498-6698',
   },
   {
-    name: 'Sarah Thompson',
-    role: 'Partner - Human Factors',
-    bio: `Sarah is a recognized expert in aviation human factors with a particular focus on competency development and training design. With a background in operational air traffic control and subsequent specialization in human performance, she has advised regulators and ANSPs globally on best practices for managing human factors through change. Sarah has authored numerous guidance documents and contributed to ICAO and EUROCONTROL publications on human performance in ATM.`,
-    email: 'sarah.thompson@temp4consulting.com',
-    phone: '+44 (0) 123 456 7892',
-  },
-  {
-    name: 'David Chen',
-    role: 'Partner - Technical Operations',
-    bio: `David combines deep technical knowledge of ATM systems with hands-on operational experience. Having worked as both an air traffic controller and system engineer, he provides unique insights into the practical challenges of implementing technical change while maintaining operational excellence. David specializes in developing CONOPS documentation and has supported multiple major airport and en-route modernization projects across the Asia-Pacific and European regions.`,
-    email: 'david.chen@temp4consulting.com',
-    phone: '+44 (0) 123 456 7893',
+    name: 'Alex Jacobson',
+    role: 'ATM and ATSEP Implementation Expert',
+    bio: `Alex Jacobson is an ATM and ATSEP Specialist at Temp 4 Consulting LLP, with over 15 years of experience in the design, integration, maintenance and support of CNS/ATM systems. His background spans both operational and technical environments, giving him a strong understanding of how system performance, reliability and HMI design affect day-to-day ATC operations.
+
+Alex has worked on a wide range of projects including surveillance and communication system upgrades, ICWP integrations, tower modernisation initiatives and technical transition activities. He is particularly experienced in coordinating between ATSEP teams, suppliers and operational stakeholders to ensure that new or modified systems are introduced in a controlled, well-documented and supportable manner.
+
+At Temp 4 Consulting, Alex contributes to technical requirements, integration planning, testing, documentation and operational readiness activities, always with a focus on safety, resilience and maintainability. His practical, system-level perspective helps clients ensure that their CNS/ATM infrastructure not only meets regulatory and technical standards, but also supports sustainable, high-quality ATC service delivery.`,
+    email: 'alex@temp4consulting.com',
+    phone: '+46 73-575 39 52',
   },
 ];
 
