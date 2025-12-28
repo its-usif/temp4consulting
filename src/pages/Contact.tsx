@@ -181,21 +181,6 @@ const Contact = () => {
                   </div>
                 </div>
 
-                <div className="card-elevated p-6">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-full bg-accent flex items-center justify-center flex-shrink-0">
-                      <MapPin className="w-5 h-5 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold mb-1">Location</h3>
-                      <p className="text-muted-foreground">
-                        United Kingdom
-                        <br />
-                        Available for projects globally
-                      </p>
-                    </div>
-                  </div>
-                </div>
               </div>
 
             </div>
