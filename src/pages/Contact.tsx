@@ -78,7 +78,7 @@ const Contact = () => {
                         id="firstName"
                         name="firstName"
                         required
-                        placeholder="John"
+                        placeholder="Enter a first name."
                         className="bg-card"
                       />
                     </div>
@@ -87,7 +87,6 @@ const Contact = () => {
                       <Input
                         id="lastName"
                         name="lastName"
-                        placeholder="Smith"
                         className="bg-card"
                       />
                     </div>
@@ -102,7 +101,7 @@ const Contact = () => {
                       name="email"
                       type="email"
                       required
-                      placeholder="john@example.com"
+                      placeholder="Enter an email address like example@mysite.com."
                       className="bg-card"
                     />
                   </div>
@@ -116,7 +115,7 @@ const Contact = () => {
                       name="message"
                       required
                       rows={6}
-                      placeholder="Tell us about your project or enquiry..."
+                      placeholder="Write a message"
                       className="bg-card resize-none"
                     />
                   </div>
