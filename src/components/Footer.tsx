@@ -51,11 +51,11 @@ export function Footer() {
                 info@temp4consulting.com
               </a>
               <a
-                href="tel:+441onal"
+                href="tel:+16474986698"
                 className="flex items-center gap-2 text-primary-foreground/80 hover:text-primary-foreground transition-colors text-sm"
               >
                 <Phone className="w-4 h-4" />
-                +44 (0) 123 456 7890
+                +1 (647) 498-6698
               </a>
             </div>
           </div>

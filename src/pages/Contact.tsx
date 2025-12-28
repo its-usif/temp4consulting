@@ -172,10 +172,10 @@ const Contact = () => {
                     <div>
                       <h3 className="font-semibold mb-1">Phone</h3>
                       <a
-                        href="tel:+441234567890"
+                        href="tel:+16474986698"
                         className="text-primary hover:text-navy-medium transition-colors"
                       >
-                        +44 (0) 123 456 7890
+                        +1 (647) 498-6698
                       </a>
                     </div>
                   </div>
