@@ -1,32 +1,41 @@
 import { Layout } from '@/components/Layout';
 import { HeroSection } from '@/components/HeroSection';
-import { useState } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle } from 'lucide-react';
+import { useState, useRef } from 'react';
+import { Mail, Phone, Send, CheckCircle, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { useToast } from '@/hooks/use-toast';
 import contactHero from '@/assets/contact-hero.jpg';
+import emailjs from '@emailjs/browser';
 
 const Contact = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { toast } = useToast();
+  const [error, setError] = useState<string | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setError(null);
 
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-    toast({
-      title: 'Message Sent',
-      description: "Thank you for your message. We'll be in touch shortly.",
-    });
+    try {
+      await emailjs.sendForm(
+        'service_y83eh8v',
+        'template_z9y38el',
+        formRef.current!,
+        '9Z2WAabycQzM0fVsd'
+      );
+      
+      setIsSubmitted(true);
+      formRef.current?.reset();
+    } catch (err) {
+      setError('Failed to send message. Please try again or contact us directly.');
+      console.error('EmailJS error:', err);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -68,37 +77,44 @@ const Contact = () => {
                   </Button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
+                  {error && (
+                    <div className="p-4 rounded-lg bg-destructive/10 border border-destructive/20 flex items-start gap-3">
+                      <AlertCircle className="w-5 h-5 text-destructive flex-shrink-0 mt-0.5" />
+                      <p className="text-destructive text-sm">{error}</p>
+                    </div>
+                  )}
+                  
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label htmlFor="firstName">
+                      <Label htmlFor="from_name">
                         First Name <span className="text-destructive">*</span>
                       </Label>
                       <Input
-                        id="firstName"
-                        name="firstName"
+                        id="from_name"
+                        name="from_name"
                         required
                         placeholder="Enter a first name."
                         className="bg-card"
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="lastName">Last Name</Label>
+                      <Label htmlFor="last_name">Last Name</Label>
                       <Input
-                        id="lastName"
-                        name="lastName"
+                        id="last_name"
+                        name="last_name"
                         className="bg-card"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="email">
+                    <Label htmlFor="from_email">
                       Email <span className="text-destructive">*</span>
                     </Label>
                     <Input
-                      id="email"
-                      name="email"
+                      id="from_email"
+                      name="from_email"
                       type="email"
                       required
                       placeholder="Enter an email address like example@mysite.com."
