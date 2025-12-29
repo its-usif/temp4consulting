@@ -66,7 +66,7 @@ const Contact = () => {
                   </div>
                   <h3 className="text-xl font-semibold mb-2">Thank You!</h3>
                   <p className="text-muted-foreground">
-                    Your message has been received. We'll get back to you within 1-2 business days.
+                    Your message has been received. We'll get back to you shortly.
                   </p>
                   <Button
                     variant="outline"
@@ -171,10 +171,10 @@ const Contact = () => {
                     <div>
                       <h3 className="font-semibold mb-1">Email</h3>
                       <a
-                        href="mailto:info@temp4consulting.com"
+                        href="mailto:admin@temp4consulting.com"
                         className="text-primary hover:text-navy-medium transition-colors"
                       >
-                        info@temp4consulting.com
+                        admin@temp4consulting.com
                       </a>
                     </div>
                   </div>
