@@ -44,11 +44,11 @@ export function Footer() {
             </h4>
             <div className="space-y-3">
               <a
-                href="mailto:info@temp4consulting.com"
+                href="mailto:admin@temp4consulting.com"
                 className="flex items-center gap-2 text-primary-foreground/80 hover:text-primary-foreground transition-colors text-sm"
               >
                 <Mail className="w-4 h-4" />
-                info@temp4consulting.com
+                admin@temp4consulting.com
               </a>
               <a
                 href="tel:+16474986698"

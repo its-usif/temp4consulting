@@ -48,16 +48,16 @@ const About = () => {
               <h2 className="gradient-text mb-6">Specialized ATM Consultancy</h2>
               <div className="space-y-4 text-foreground/80 leading-relaxed">
                 <p>
-                  <strong className="text-foreground">Temp 4 Consulting LLP</strong> is a specialized Air Traffic Management consultancy focusing on the operational, human, and safety aspects of change within the aviation industry.
+                  <strong className="text-foreground">Temp 4 Consulting LLP</strong> is a specialized air traffic management consultancy focused on the operational, human and safety aspects of change. We help ANSPs, regulators and airport operators design, validate and safely implement complex ATM projects – from CONOPS and requirements through HF, safety support and transition into operation.
                 </p>
                 <p>
-                  We support Air Navigation Service Providers (ANSPs), regulators, and airport operators throughout the complete change lifecycle — from initial Concept of Operations development through transition planning and into operational deployment.
+                  Founded by practitioners with decades of experience in ATC, CNS and large-scale ATM programs, Temp 4 Consulting brings together a network of international experts in operations, human factors, safety, training and project delivery. We understand how new systems and procedures affect real controllers and engineers at the working position, not just in design documents.
                 </p>
                 <p>
-                  Our approach is grounded in practical operational experience. We understand that successful ATM system implementation requires more than technical competence — it demands careful attention to human factors, comprehensive stakeholder engagement, and rigorous safety assurance.
+                  Our work is results-driven: clearer concepts, cleaner requirements, more usable HMIs, smoother transitions and better-prepared controllers and technical staff. We focus on reducing rework and ambiguity, de-risking safety approvals, and shortening the path from "project on paper" to "project safely in operation".
                 </p>
                 <p>
-                  Whether you're implementing a new ATM system, restructuring airspace, or managing organizational transformation, our team brings the expertise needed to navigate complexity and deliver results.
+                  Alongside HF and safety support, we provide transition planning, training design and operational advisory services, tailored to each project's regulatory framework and local context. Whether you are introducing an ICWP, digital tower functions, new surveillance capabilities or a UTM interface, Temp 4 Consulting delivers structured, practical support that strengthens your operational capability—safely, and with the people who use the system at the center of the process.
                 </p>
               </div>
             </div>
