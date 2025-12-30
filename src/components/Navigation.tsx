@@ -49,7 +49,7 @@ export function Navigation() {
               className="h-10 md:h-12 w-auto"
             />
             <span className="font-heading text-lg md:text-xl font-semibold text-primary-foreground">
-              temp4 <span className="font-normal">consulting llp</span>
+              temp4 <span className="font-normal">consulting LLP</span>
             </span>
           </Link>
 
