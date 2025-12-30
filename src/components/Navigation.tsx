@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import logo from '@/assets/logo.png';
 
 const services = [
   { title: 'ATM System Specifications and CONOPS', href: '/services#specifications' },
@@ -41,10 +42,12 @@ export function Navigation() {
       <nav className="container-max mx-auto px-4 md:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2">
-            <span className="font-heading text-xl md:text-2xl font-bold text-primary-foreground">
-              temp4 <span className="font-normal">Consulting</span>
-            </span>
+          <Link to="/" className="flex items-center">
+            <img 
+              src={logo} 
+              alt="Temp4 Consulting LLP" 
+              className="h-12 md:h-14 w-auto"
+            />
           </Link>
 
           {/* Desktop Navigation */}
