@@ -42,12 +42,15 @@ export function Navigation() {
       <nav className="container-max mx-auto px-4 md:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center">
+          <Link to="/" className="flex items-center gap-3">
             <img 
               src={logo} 
               alt="Temp4 Consulting LLP" 
-              className="h-12 md:h-14 w-auto"
+              className="h-10 md:h-12 w-auto"
             />
+            <span className="font-heading text-lg md:text-xl font-semibold text-primary-foreground">
+              temp4 <span className="font-normal">consulting llp</span>
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
