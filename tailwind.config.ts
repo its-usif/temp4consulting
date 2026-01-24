@@ -71,8 +71,8 @@ export default {
         },
       },
       fontFamily: {
-        heading: ['Playfair Display', 'serif'],
-        body: ['Open Sans', 'sans-serif'],
+        heading: ['Merriweather', 'serif'],
+        body: ['Source Serif 4', 'serif'],
       },
       borderRadius: {
         lg: "var(--radius)",
