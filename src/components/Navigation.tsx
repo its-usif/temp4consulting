@@ -25,12 +25,11 @@ export function Navigation() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
+  const isActive = (path: string) => location.pathname === path;
+  const closeMenus = () => {
     setIsMobileMenuOpen(false);
     setIsServicesOpen(false);
-  }, [location]);
-
-  const isActive = (path: string) => location.pathname === path;
+  };
 
   return (
     <header
@@ -42,13 +41,15 @@ export function Navigation() {
       <nav className="container-max mx-auto px-4 md:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3">
+          <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-3" aria-label="Temp 4 Consulting home">
             <img 
               src={logo} 
               alt="Temp4 Consulting LLP" 
-              className="h-10 md:h-12 w-auto"
+              width="595"
+              height="339"
+              className="h-9 md:h-12 w-auto flex-none"
             />
-            <span className="font-heading text-lg md:text-xl font-semibold text-primary-foreground">
+            <span className="hidden sm:inline truncate font-heading text-lg md:text-xl font-semibold text-primary-foreground">
               temp4 <span className="font-normal">consulting LLP</span>
             </span>
           </Link>
@@ -77,12 +78,15 @@ export function Navigation() {
             {/* Services Dropdown */}
             <div className="relative">
               <button
+                type="button"
                 onClick={() => setIsServicesOpen(!isServicesOpen)}
                 onBlur={() => setTimeout(() => setIsServicesOpen(false), 150)}
                 className={cn(
                   'nav-link font-medium text-sm uppercase tracking-wide flex items-center gap-1',
                   (isActive('/services') || isServicesOpen) && 'text-secondary'
                 )}
+                aria-expanded={isServicesOpen}
+                aria-controls="desktop-services-menu"
               >
                 Our Services
                 <ChevronDown
@@ -94,12 +98,13 @@ export function Navigation() {
               </button>
 
               {isServicesOpen && (
-                <div className="absolute top-full left-0 mt-2 w-72 bg-card rounded-lg shadow-elevated animate-slide-down overflow-hidden">
+                <div id="desktop-services-menu" className="absolute top-full left-0 mt-2 w-72 bg-card rounded-lg shadow-elevated animate-slide-down overflow-hidden">
                   <div className="py-2">
                     {services.map((service) => (
                       <Link
                         key={service.href}
                         to={service.href}
+                        onClick={closeMenus}
                         className="block px-4 py-3 text-sm text-card-foreground hover:bg-accent transition-colors"
                       >
                         {service.title}
@@ -108,6 +113,7 @@ export function Navigation() {
                     <hr className="my-2 border-border" />
                     <Link
                       to="/services"
+                      onClick={closeMenus}
                       className="block px-4 py-3 text-sm font-medium text-primary hover:bg-accent transition-colors"
                     >
                       View All Services →
@@ -130,9 +136,12 @@ export function Navigation() {
 
           {/* Mobile Menu Button */}
           <button
+            type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="md:hidden p-2 text-primary-foreground"
-            aria-label="Toggle menu"
+            aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation"
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -140,7 +149,7 @@ export function Navigation() {
 
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <div className="md:hidden bg-primary border-t border-primary-foreground/10 animate-slide-down">
+          <div id="mobile-navigation" className="md:hidden bg-primary border-t border-primary-foreground/10 animate-slide-down">
             <div className="py-4 space-y-1">
               <Link
                 to="/"
@@ -156,8 +165,10 @@ export function Navigation() {
               </Link>
               <div>
                 <button
+                  type="button"
                   onClick={() => setIsServicesOpen(!isServicesOpen)}
                   className="w-full flex items-center justify-between px-4 py-3 text-primary-foreground hover:bg-primary-foreground/10 rounded"
+                  aria-expanded={isServicesOpen}
                 >
                   Our Services
                   <ChevronDown
@@ -173,6 +184,7 @@ export function Navigation() {
                       <Link
                         key={service.href}
                         to={service.href}
+                        onClick={closeMenus}
                         className="block px-4 py-2 text-sm text-primary-foreground/80 hover:text-primary-foreground"
                       >
                         {service.title}

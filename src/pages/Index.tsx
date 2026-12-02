@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Shield, Users, Plane, Target } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import heroClouds from '@/assets/hero-clouds.jpg';
+import { Seo } from '@/components/Seo';
 
 const highlights = [
   {
@@ -31,6 +32,11 @@ const highlights = [
 const Index = () => {
   return (
     <Layout>
+      <Seo
+        title="Air Traffic Management Consultancy"
+        description="Operational ATM consultancy for ANSPs, regulators, suppliers and airport operators, covering CONOPS, requirements, transition, training and stakeholder management."
+        path="/"
+      />
       {/* Hero Section */}
       <HeroSection
         backgroundImage={heroClouds}
@@ -82,9 +88,9 @@ const Index = () => {
       {/* CTA Section */}
       <section className="section-padding bg-sky-light">
         <div className="container-max mx-auto text-center">
-          <h2 className="mb-4">Ready to Transform Your Operations?</h2>
+          <h2 className="mb-4">Planning a Complex ATM Change?</h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8">
-            Whether you're implementing new ATM systems, managing organizational change, or need expert training support, we're here to help.
+            Talk to us about system requirements, operational transition, competency support or stakeholder alignment.
           </p>
           <Button asChild size="lg" className="btn-primary-custom">
             <Link to="/contact">

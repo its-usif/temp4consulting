@@ -3,6 +3,7 @@ import { HeroSection } from '@/components/HeroSection';
 import { Mail, Phone } from 'lucide-react';
 import aboutAircraft from '@/assets/about-aircraft.jpg';
 import heroClouds from '@/assets/hero-clouds.jpg';
+import { Seo } from '@/components/Seo';
 
 const founders = [
   {
@@ -32,6 +33,11 @@ At Temp 4 Consulting, Alex contributes to technical requirements, integration pl
 const About = () => {
   return (
     <Layout>
+      <Seo
+        title="About Temp 4 Consulting"
+        description="Meet the operational and technical ATM specialists behind Temp 4 Consulting and learn how we support safe, usable aviation change."
+        path="/about"
+      />
       {/* Hero */}
       <HeroSection
         backgroundImage={heroClouds}
@@ -66,6 +72,10 @@ const About = () => {
                 <img
                   src={aboutAircraft}
                   alt="Aircraft silhouette in dramatic sunset clouds"
+                  width="800"
+                  height="608"
+                  loading="lazy"
+                  decoding="async"
                   className="rounded-lg shadow-elevated w-full object-cover"
                 />
                 <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-accent rounded-lg -z-10" />
