@@ -8,6 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import contactHero from '@/assets/contact-hero.jpg';
 import emailjs from '@emailjs/browser';
+import { Seo } from '@/components/Seo';
 
 const Contact = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -40,6 +41,11 @@ const Contact = () => {
 
   return (
     <Layout>
+      <Seo
+        title="Contact Temp 4 Consulting"
+        description="Contact Temp 4 Consulting to discuss an air traffic management project, operational transition, training requirement or stakeholder challenge."
+        path="/contact"
+      />
       {/* Hero */}
       <HeroSection
         backgroundImage={contactHero}
@@ -94,7 +100,9 @@ const Contact = () => {
                         id="from_name"
                         name="from_name"
                         required
-                        placeholder="Enter a first name."
+                        autoComplete="given-name"
+                        maxLength={80}
+                        placeholder="First name"
                         className="bg-card"
                       />
                     </div>
@@ -103,6 +111,8 @@ const Contact = () => {
                       <Input
                         id="last_name"
                         name="last_name"
+                        autoComplete="family-name"
+                        maxLength={80}
                         className="bg-card"
                       />
                     </div>
@@ -117,7 +127,9 @@ const Contact = () => {
                       name="from_email"
                       type="email"
                       required
-                      placeholder="Enter an email address like example@mysite.com."
+                      autoComplete="email"
+                      maxLength={254}
+                      placeholder="name@company.com"
                       className="bg-card"
                     />
                   </div>
@@ -131,7 +143,9 @@ const Contact = () => {
                       name="message"
                       required
                       rows={6}
-                      placeholder="Write a message"
+                      minLength={10}
+                      maxLength={5000}
+                      placeholder="Tell us briefly about your project or question"
                       className="bg-card resize-none"
                     />
                   </div>

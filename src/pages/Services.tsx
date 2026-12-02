@@ -21,6 +21,7 @@ import trainingAirlines from '@/assets/services/training-airlines.jpg';
 import stakeholderAnsp from '@/assets/services/stakeholder-ansp.jpg';
 import stakeholderSuppliers from '@/assets/services/stakeholder-suppliers.jpg';
 import stakeholderAirlines from '@/assets/services/stakeholder-airlines.jpg';
+import { Seo } from '@/components/Seo';
 
 const services = [
   {
@@ -104,6 +105,11 @@ const services = [
 const Services = () => {
   return (
     <Layout>
+      <Seo
+        title="ATM Consulting Services"
+        description="ATM consulting services for CONOPS and requirements, transition and change management, training and competency, and stakeholder management."
+        path="/services"
+      />
       {/* Hero */}
       <HeroSection
         backgroundImage={servicesHero}
@@ -133,6 +139,10 @@ const Services = () => {
                     <img 
                       src={service.ansp.image} 
                       alt={service.ansp.heading}
+                      width="1024"
+                      height="768"
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -158,6 +168,10 @@ const Services = () => {
                     <img 
                       src={service.suppliers.image} 
                       alt={service.suppliers.heading}
+                      width="1024"
+                      height="768"
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -183,6 +197,10 @@ const Services = () => {
                     <img 
                       src={service.airlines.image} 
                       alt={service.airlines.heading}
+                      width="1024"
+                      height="768"
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                   </div>
